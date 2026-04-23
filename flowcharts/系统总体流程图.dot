@@ -1,0 +1,110 @@
+digraph SystemFlow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E3F2FD", fontname="Microsoft YaHei", fontsize=12];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    start [shape=ellipse, fillcolor="#4CAF50", fontcolor=white, label="开始"];
+    end [shape=ellipse, fillcolor="#F44336", fontcolor=white, label="结束"];
+    
+    start -> login [label="访问系统"];
+    
+    subgraph cluster_user {
+        label="用户模块";
+        style=dashed;
+        color=blue;
+        
+        login [label="用户登录"];
+        register [label="用户注册"];
+        view_home [label="浏览首页"];
+        view_lost [label="查看失物广场"];
+        view_found [label="查看招领广场"];
+        view_notice [label="查看公告"];
+        user_center [label="个人中心"];
+    }
+    
+    login -> register [label="未注册"];
+    login -> view_home [label="登录成功"];
+    register -> login [label="注册成功"];
+    
+    view_home -> view_lost;
+    view_home -> view_found;
+    view_home -> view_notice;
+    view_home -> user_center;
+    
+    subgraph cluster_lost {
+        label="失物管理模块";
+        style=dashed;
+        color=orange;
+        
+        publish_lost [label="发布失物信息", fillcolor="#FFF3E0"];
+        fill_lost_info [label="填写失物信息\n(名称、地点、时间等)"];
+        submit_lost [label="提交审核"];
+        lost_audit [label="管理员审核", fillcolor="#FFCCBC"];
+        lost_publish_result [label="审核结果"];
+        lost_published [label="发布成功"];
+        lost_rejected [label="审核驳回"];
+    }
+    
+    view_lost -> publish_lost [label="我丢东西了"];
+    publish_lost -> fill_lost_info;
+    fill_lost_info -> submit_lost;
+    submit_lost -> lost_audit;
+    lost_audit -> lost_publish_result;
+    lost_publish_result -> lost_published [label="通过"];
+    lost_publish_result -> lost_rejected [label="驳回"];
+    lost_rejected -> fill_lost_info [label="修改重新提交"];
+    
+    subgraph cluster_found {
+        label="招领管理模块";
+        style=dashed;
+        color=green;
+        
+        publish_found [label="发布招领信息", fillcolor="#E8F5E9"];
+        fill_found_info [label="填写招领信息\n(物品、地点、描述等)"];
+        submit_found [label="提交审核"];
+        found_audit [label="管理员审核", fillcolor="#FFCCBC"];
+        found_publish_result [label="审核结果"];
+        found_published [label="发布成功"];
+        found_rejected [label="审核驳回"];
+    }
+    
+    view_found -> publish_found [label="我捡到东西了"];
+    publish_found -> fill_found_info;
+    fill_found_info -> submit_found;
+    submit_found -> found_audit;
+    found_audit -> found_publish_result;
+    found_publish_result -> found_published [label="通过"];
+    found_publish_result -> found_rejected [label="驳回"];
+    found_rejected -> fill_found_info [label="修改重新提交"];
+    
+    subgraph cluster_admin {
+        label="后台管理模块";
+        style=dashed;
+        color=purple;
+        
+        admin_login [label="管理员登录", fillcolor="#E1BEE7"];
+        admin_dashboard [label="数据统计"];
+        admin_user [label="用户管理"];
+        admin_lost [label="失物管理"];
+        admin_found [label="招领管理"];
+        admin_category [label="分类管理"];
+        admin_notice [label="公告管理"];
+        admin_report [label="举报管理"];
+    }
+    
+    user_center -> admin_login [label="管理员入口"];
+    admin_login -> admin_dashboard;
+    admin_dashboard -> admin_user;
+    admin_dashboard -> admin_lost;
+    admin_dashboard -> admin_found;
+    admin_dashboard -> admin_category;
+    admin_dashboard -> admin_notice;
+    admin_dashboard -> admin_report;
+    
+    admin_lost -> lost_audit;
+    admin_found -> found_audit;
+    
+    end [shape=ellipse, fillcolor="#F44336", fontcolor=white];
+    lost_published -> end;
+    found_published -> end;
+}

@@ -1,0 +1,26 @@
+digraph Category_ER {
+    graph [rankdir=LR, splines=ortho, nodesep=0.8, ranksep=1.0];
+    node [fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 分类实体
+    node [shape=record, style=filled, fillcolor="#4CAF50", fontcolor=white];
+    category [label="{分类表 (category)|id : BIGINT [PK]\lname : VARCHAR(50)\licon : VARCHAR(255)\lsort : INT\lstatus : TINYINT\l}"];
+    
+    // 关联实体
+    node [shape=record, style=filled, fillcolor="#E3F2FD", fontcolor=black];
+    lost_item [label="{失物信息表|id : BIGINT [PK]\lcategory_id : BIGINT [FK]\litem_name : VARCHAR(100)\l}"];
+    found_item [label="{招领信息表|id : BIGINT [PK]\lcategory_id : BIGINT [FK]\litem_name : VARCHAR(100)\l}"];
+    
+    // 关系
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", width=1.0, height=0.6];
+    r1 [label="包含"];
+    r2 [label="包含"];
+    
+    // 连接
+    category -> r1 [label="1"];
+    r1 -> lost_item [label="n"];
+    
+    category -> r2 [label="1"];
+    r2 -> found_item [label="n"];
+}

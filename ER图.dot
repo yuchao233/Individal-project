@@ -1,0 +1,105 @@
+digraph ER_Diagram {
+    graph [rankdir=TB, splines=ortho, nodesep=0.8, ranksep=1.2];
+    node [fontname="Microsoft YaHei", fontsize=12];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 用户实体
+    node [shape=record, style=filled, fillcolor="#E3F2FD"];
+    user [label="{用户|id (PK)\lusername\lpassword\lnickname\lphone\lemail\lavatar\lrealName\lidCard\lrole\lstatus\l}"];
+    
+    // 分类实体
+    category [label="{物品分类|id (PK)\lname\licon\lsort\lstatus\l}"];
+    
+    // 失物信息实体
+    lost_item [label="{失物信息|id (PK)\luser_id (FK)\ltitle\litem_name\lcategory_id (FK)\llost_time\llost_location\ldescription\limages\lcontact_info\lstatus\laudit_status\l}"];
+    
+    // 招领信息实体
+    found_item [label="{招领信息|id (PK)\luser_id (FK)\ltitle\litem_name\lcategory_id (FK)\lfound_time\lfound_location\ldescription\limages\lcontact_info\lstatus\laudit_status\l}"];
+    
+    // 公告实体
+    notice [label="{公告|id (PK)\ltitle\lcontent\lis_top\lstatus\lpublish_by (FK)\l}"];
+    
+    // 消息实体
+    message [label="{消息|id (PK)\lfrom_user_id (FK)\lto_user_id (FK)\ltitle\lcontent\ltype\lis_read\l}"];
+    
+    // 收藏实体
+    collection [label="{收藏|id (PK)\luser_id (FK)\litem_id\litem_type\l}"];
+    
+    // 举报实体
+    report [label="{举报|id (PK)\luser_id (FK)\litem_id\litem_type\lreason\lstatus\lhandle_by (FK)\l}"];
+    
+    // 操作日志实体
+    operation_log [label="{操作日志|id (PK)\luser_id (FK)\luser_name\loperation\lmethod\lparams\lip\lstatus\l}"];
+    
+    // 关系节点（菱形）
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4"];
+    
+    publish_lost [label="发布"];
+    publish_found [label="发布"];
+    publish_notice [label="发布"];
+    send_msg [label="发送"];
+    receive_msg [label="接收"];
+    make_collection [label="收藏"];
+    make_report [label="举报"];
+    make_log [label="产生"];
+    belong_category_lost [label="属于"];
+    belong_category_found [label="属于"];
+    audit_lost [label="审核"];
+    audit_found [label="审核"];
+    handle_report [label="处理"];
+    
+    // 连接关系
+    edge [style=solid];
+    
+    // 用户与失物信息
+    user -> publish_lost [label="1"];
+    publish_lost -> lost_item [label="n"];
+    
+    // 用户与招领信息
+    user -> publish_found [label="1"];
+    publish_found -> found_item [label="n"];
+    
+    // 用户与公告
+    user -> publish_notice [label="1"];
+    publish_notice -> notice [label="n"];
+    
+    // 用户与消息（发送）
+    user -> send_msg [label="1"];
+    send_msg -> message [label="n"];
+    
+    // 用户与消息（接收）
+    user -> receive_msg [label="1"];
+    receive_msg -> message [label="n"];
+    
+    // 用户与收藏
+    user -> make_collection [label="1"];
+    make_collection -> collection [label="n"];
+    
+    // 用户与举报
+    user -> make_report [label="1"];
+    make_report -> report [label="n"];
+    
+    // 用户与操作日志
+    user -> make_log [label="1"];
+    make_log -> operation_log [label="n"];
+    
+    // 分类与失物信息
+    category -> belong_category_lost [label="1"];
+    belong_category_lost -> lost_item [label="n"];
+    
+    // 分类与招领信息
+    category -> belong_category_found [label="1"];
+    belong_category_found -> found_item [label="n"];
+    
+    // 管理员审核失物
+    user -> audit_lost [label="1"];
+    audit_lost -> lost_item [label="n"];
+    
+    // 管理员审核招领
+    user -> audit_found [label="1"];
+    audit_found -> found_item [label="n"];
+    
+    // 管理员处理举报
+    user -> handle_report [label="1"];
+    handle_report -> report [label="n"];
+}

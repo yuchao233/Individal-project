@@ -1,0 +1,26 @@
+digraph Message_ER {
+    graph [rankdir=LR, splines=ortho, nodesep=0.8, ranksep=1.0];
+    node [fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 消息实体
+    node [shape=record, style=filled, fillcolor="#4CAF50", fontcolor=white];
+    message [label="{消息表 (message)|id : BIGINT [PK]\lfrom_user_id : BIGINT [FK]\lto_user_id : BIGINT [FK]\ltitle : VARCHAR(100)\lcontent : TEXT\ltype : TINYINT\lis_read : TINYINT\lrelated_id : BIGINT\lrelated_type : TINYINT\l}"];
+    
+    // 关联实体
+    node [shape=record, style=filled, fillcolor="#E3F2FD", fontcolor=black];
+    user_from [label="{用户表(发送者)|id : BIGINT [PK]\lusername : VARCHAR(50)\l}"];
+    user_to [label="{用户表(接收者)|id : BIGINT [PK]\lusername : VARCHAR(50)\l}"];
+    
+    // 关系
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", width=1.0, height=0.6];
+    r1 [label="发送"];
+    r2 [label="接收"];
+    
+    // 连接
+    user_from -> r1 [label="1"];
+    r1 -> message [label="n"];
+    
+    user_to -> r2 [label="1"];
+    r2 -> message [label="n"];
+}

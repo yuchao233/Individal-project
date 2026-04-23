@@ -1,0 +1,66 @@
+digraph UserLoginFlow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E3F2FD", fontname="Microsoft YaHei", fontsize=12];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    start [shape=ellipse, fillcolor="#4CAF50", fontcolor=white, label="开始"];
+    end [shape=ellipse, fillcolor="#F44336", fontcolor=white, label="结束"];
+    
+    start -> open_login [label="访问系统"];
+    
+    open_login [label="打开登录页面"];
+    open_login -> input_credentials;
+    
+    input_credentials [label="输入账号密码"];
+    input_credentials -> click_login [label="点击登录"];
+    
+    click_login [label="提交登录请求"];
+    click_login -> validate_input;
+    
+    validate_input [shape=diamond, fillcolor="#FFF9C4", label="输入验证通过?"];
+    validate_input -> input_error [label="否"];
+    validate_input -> check_user [label="是"];
+    
+    input_error [label="显示输入错误提示", fillcolor="#FFCDD2"];
+    input_error -> input_credentials;
+    
+    check_user [shape=diamond, fillcolor="#FFF9C4", label="用户是否存在?"];
+    check_user -> user_not_exist [label="否"];
+    check_user -> check_password [label="是"];
+    
+    user_not_exist [label="用户不存在", fillcolor="#FFCDD2"];
+    user_not_exist -> input_credentials;
+    
+    check_password [shape=diamond, fillcolor="#FFF9C4", label="密码是否正确?"];
+    check_password -> password_error [label="否"];
+    check_password -> check_status [label="是"];
+    
+    password_error [label="密码错误", fillcolor="#FFCDD2"];
+    password_error -> input_credentials;
+    
+    check_status [shape=diamond, fillcolor="#FFF9C4", label="账号状态正常?"];
+    check_status -> account_disabled [label="否"];
+    check_status -> login_success [label="是"];
+    
+    account_disabled [label="账号已禁用", fillcolor="#FFCDD2"];
+    account_disabled -> end;
+    
+    login_success [label="登录成功", fillcolor="#C8E6C9"];
+    login_success -> generate_token;
+    
+    generate_token [label="生成JWT令牌"];
+    generate_token -> save_login_log;
+    
+    save_login_log [label="记录登录日志"];
+    save_login_log -> check_role;
+    
+    check_role [shape=diamond, fillcolor="#FFF9C4", label="用户角色?"];
+    check_role -> to_admin [label="管理员"];
+    check_role -> to_user [label="普通用户"];
+    
+    to_admin [label="跳转到后台管理页面"];
+    to_admin -> end;
+    
+    to_user [label="跳转到首页"];
+    to_user -> end;
+}

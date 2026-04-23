@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Temp files
+*.tmp
+*.temp
+temp.zip
+
+# Upload files (optional)
+# upload/
+
+# Compiled files
+*.class
+
+# Maven
+.mvn/
+
+# Test output
+test-output/

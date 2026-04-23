@@ -1,0 +1,56 @@
+digraph User_ER {
+    graph [rankdir=LR, splines=ortho, nodesep=0.8, ranksep=1.0];
+    node [fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 用户实体
+    node [shape=record, style=filled, fillcolor="#4CAF50", fontcolor=white];
+    user [label="{用户表 (user)|id : BIGINT [PK]\lusername : VARCHAR(50)\lpassword : VARCHAR(100)\lnickname : VARCHAR(50)\lphone : VARCHAR(20)\lemail : VARCHAR(100)\lrole : TINYINT\lstatus : TINYINT\l}"];
+    
+    // 关联实体
+    node [shape=record, style=filled, fillcolor="#E3F2FD", fontcolor=black];
+    lost_item [label="{失物信息表|id : BIGINT [PK]\luser_id : BIGINT [FK]\ltitle : VARCHAR(100)\l}"];
+    found_item [label="{招领信息表|id : BIGINT [PK]\luser_id : BIGINT [FK]\ltitle : VARCHAR(100)\l}"];
+    notice [label="{公告表|id : BIGINT [PK]\lpublish_by : BIGINT [FK]\ltitle : VARCHAR(100)\l}"];
+    message_from [label="{消息表(发送)|id : BIGINT [PK]\lfrom_user_id : BIGINT [FK]\l}"];
+    message_to [label="{消息表(接收)|id : BIGINT [PK]\lto_user_id : BIGINT [FK]\l}"];
+    collection [label="{收藏表|id : BIGINT [PK]\luser_id : BIGINT [FK]\l}"];
+    report [label="{举报表|id : BIGINT [PK]\luser_id : BIGINT [FK]\l}"];
+    operation_log [label="{操作日志表|id : BIGINT [PK]\luser_id : BIGINT [FK]\l}"];
+    
+    // 关系
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", width=1.0, height=0.6];
+    r1 [label="发布"];
+    r2 [label="发布"];
+    r3 [label="发布"];
+    r4 [label="发送"];
+    r5 [label="接收"];
+    r6 [label="收藏"];
+    r7 [label="举报"];
+    r8 [label="产生"];
+    
+    // 连接
+    user -> r1 [label="1"];
+    r1 -> lost_item [label="n"];
+    
+    user -> r2 [label="1"];
+    r2 -> found_item [label="n"];
+    
+    user -> r3 [label="1"];
+    r3 -> notice [label="n"];
+    
+    user -> r4 [label="1"];
+    r4 -> message_from [label="n"];
+    
+    user -> r5 [label="1"];
+    r5 -> message_to [label="n"];
+    
+    user -> r6 [label="1"];
+    r6 -> collection [label="n"];
+    
+    user -> r7 [label="1"];
+    r7 -> report [label="n"];
+    
+    user -> r8 [label="1"];
+    r8 -> operation_log [label="n"];
+}

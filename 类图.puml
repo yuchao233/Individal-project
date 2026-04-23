@@ -1,0 +1,185 @@
+@startuml 工科院失物招领系统类图
+
+' 设置样式
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam backgroundColor #FEFEFE
+
+class User {
+    - id: Long
+    - username: String
+    - password: String
+    - nickname: String
+    - phone: String
+    - email: String
+    - avatar: String
+    - realName: String
+    - idCard: String
+    - role: Integer
+    - status: Integer
+    - createTime: LocalDateTime
+    - updateTime: LocalDateTime
+    - deleted: Integer
+}
+
+class Category {
+    - id: Long
+    - name: String
+    - icon: String
+    - sort: Integer
+    - status: Integer
+    - createTime: LocalDateTime
+    - updateTime: LocalDateTime
+    - deleted: Integer
+}
+
+class LostItem {
+    - id: Long
+    - userId: Long
+    - title: String
+    - itemName: String
+    - categoryId: Long
+    - lostTime: LocalDateTime
+    - lostLocation: String
+    - description: String
+    - images: String
+    - contactInfo: String
+    - hideContact: Integer
+    - status: Integer
+    - auditStatus: Integer
+    - auditReason: String
+    - auditBy: Long
+    - auditTime: LocalDateTime
+    - viewCount: Integer
+    - likeCount: Integer
+    - collectCount: Integer
+    - isTop: Integer
+    - createTime: LocalDateTime
+    - updateTime: LocalDateTime
+    - deleted: Integer
+    - categoryName: String
+    - userName: String
+    - userAvatar: String
+}
+
+class FoundItem {
+    - id: Long
+    - userId: Long
+    - title: String
+    - itemName: String
+    - categoryId: Long
+    - foundTime: LocalDateTime
+    - foundLocation: String
+    - description: String
+    - images: String
+    - contactInfo: String
+    - hideContact: Integer
+    - status: Integer
+    - auditStatus: Integer
+    - auditReason: String
+    - auditBy: Long
+    - auditTime: LocalDateTime
+    - viewCount: Integer
+    - likeCount: Integer
+    - collectCount: Integer
+    - isTop: Integer
+    - createTime: LocalDateTime
+    - updateTime: LocalDateTime
+    - deleted: Integer
+    - categoryName: String
+    - userName: String
+    - userAvatar: String
+}
+
+class Notice {
+    - id: Long
+    - title: String
+    - content: String
+    - isTop: Integer
+    - status: Integer
+    - publishBy: Long
+    - createTime: LocalDateTime
+    - updateTime: LocalDateTime
+    - deleted: Integer
+    - publisherName: String
+}
+
+class Message {
+    - id: Long
+    - fromUserId: Long
+    - toUserId: Long
+    - title: String
+    - content: String
+    - type: Integer
+    - isRead: Integer
+    - relatedId: Long
+    - relatedType: Integer
+    - createTime: LocalDateTime
+    - deleted: Integer
+    - fromUserName: String
+    - fromUserAvatar: String
+}
+
+class UserCollection {
+    - id: Long
+    - userId: Long
+    - itemId: Long
+    - itemType: Integer
+    - createTime: LocalDateTime
+    - deleted: Integer
+}
+
+class Report {
+    - id: Long
+    - userId: Long
+    - itemId: Long
+    - itemType: Integer
+    - reason: String
+    - status: Integer
+    - handleBy: Long
+    - handleResult: String
+    - handleTime: LocalDateTime
+    - createTime: LocalDateTime
+    - deleted: Integer
+    - userName: String
+    - itemTitle: String
+}
+
+class OperationLog {
+    - id: Long
+    - userId: Long
+    - userName: String
+    - operation: String
+    - method: String
+    - params: String
+    - ip: String
+    - status: Integer
+    - errorMsg: String
+    - duration: Long
+    - createTime: LocalDateTime
+}
+
+' 关系定义
+User "1" --> "0..*" LostItem : 发布
+User "1" --> "0..*" FoundItem : 发布
+User "1" --> "0..*" Report : 发起
+User "1" --> "0..*" Message : 发送
+User "1" --> "0..*" UserCollection : 收藏
+User "1" --> "0..*" OperationLog : 产生
+User "1" --> "0..*" Notice : 发布
+
+LostItem "0..*" --> "1" Category : 属于
+FoundItem "0..*" --> "1" Category : 属于
+
+LostItem "1" --> "0..*" Report : 被举报
+FoundItem "1" --> "0..*" Report : 被举报
+
+LostItem "1" --> "0..*" UserCollection : 被收藏
+FoundItem "1" --> "0..*" UserCollection : 被收藏
+
+Message "0..*" --> "1" User : 发送者
+Message "0..*" --> "1" User : 接收者
+
+Report "0..*" --> "1" User : 处理人
+
+@enduml

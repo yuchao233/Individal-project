@@ -1,0 +1,177 @@
+@startuml 工科院失物招领系统ER图
+
+' 设置样式
+skinparam linetype ortho
+hide circle
+hide empty members
+
+entity "用户 (user)" as user {
+  *id : Long <<PK>>
+  --
+  username : String
+  password : String
+  nickname : String
+  phone : String
+  email : String
+  avatar : String
+  realName : String
+  idCard : String
+  role : Integer
+  status : Integer
+  createTime : LocalDateTime
+  updateTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "物品分类 (category)" as category {
+  *id : Long <<PK>>
+  --
+  name : String
+  icon : String
+  sort : Integer
+  status : Integer
+  createTime : LocalDateTime
+  updateTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "失物信息 (lost_item)" as lost_item {
+  *id : Long <<PK>>
+  --
+  userId : Long <<FK>>
+  title : String
+  itemName : String
+  categoryId : Long <<FK>>
+  lostTime : LocalDateTime
+  lostLocation : String
+  description : String
+  images : String
+  contactInfo : String
+  hideContact : Integer
+  status : Integer
+  auditStatus : Integer
+  auditReason : String
+  auditBy : Long <<FK>>
+  auditTime : LocalDateTime
+  viewCount : Integer
+  likeCount : Integer
+  collectCount : Integer
+  isTop : Integer
+  createTime : LocalDateTime
+  updateTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "招领信息 (found_item)" as found_item {
+  *id : Long <<PK>>
+  --
+  userId : Long <<FK>>
+  title : String
+  itemName : String
+  categoryId : Long <<FK>>
+  foundTime : LocalDateTime
+  foundLocation : String
+  description : String
+  images : String
+  contactInfo : String
+  hideContact : Integer
+  status : Integer
+  auditStatus : Integer
+  auditReason : String
+  auditBy : Long <<FK>>
+  auditTime : LocalDateTime
+  viewCount : Integer
+  likeCount : Integer
+  collectCount : Integer
+  isTop : Integer
+  createTime : LocalDateTime
+  updateTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "公告 (notice)" as notice {
+  *id : Long <<PK>>
+  --
+  title : String
+  content : String
+  isTop : Integer
+  status : Integer
+  publishBy : Long <<FK>>
+  createTime : LocalDateTime
+  updateTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "消息 (message)" as message {
+  *id : Long <<PK>>
+  --
+  fromUserId : Long <<FK>>
+  toUserId : Long <<FK>>
+  title : String
+  content : String
+  type : Integer
+  isRead : Integer
+  relatedId : Long
+  relatedType : Integer
+  createTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "收藏 (collection)" as collection {
+  *id : Long <<PK>>
+  --
+  userId : Long <<FK>>
+  itemId : Long
+  itemType : Integer
+  createTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "举报 (report)" as report {
+  *id : Long <<PK>>
+  --
+  userId : Long <<FK>>
+  itemId : Long
+  itemType : Integer
+  reason : String
+  status : Integer
+  handleBy : Long <<FK>>
+  handleResult : String
+  handleTime : LocalDateTime
+  createTime : LocalDateTime
+  deleted : Integer
+}
+
+entity "操作日志 (operation_log)" as operation_log {
+  *id : Long <<PK>>
+  --
+  userId : Long <<FK>>
+  userName : String
+  operation : String
+  method : String
+  params : String
+  ip : String
+  status : Integer
+  errorMsg : String
+  duration : Long
+  createTime : LocalDateTime
+}
+
+' 关系定义
+user ||..o{ lost_item : 发布
+user ||..o{ found_item : 发布
+user ||..o{ notice : 发布
+user ||..o{ message : 发送
+user ||..o{ message : 接收
+user ||..o{ collection : 收藏
+user ||..o{ report : 发起
+user ||..o{ operation_log : 产生
+
+category ||..o{ lost_item : 包含
+category ||..o{ found_item : 包含
+
+user ||..o{ lost_item : 审核
+user ||..o{ found_item : 审核
+user ||..o{ report : 处理
+
+@enduml

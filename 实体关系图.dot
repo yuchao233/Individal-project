@@ -1,0 +1,98 @@
+digraph ER_Diagram {
+    graph [rankdir=TB, splines=ortho, nodesep=1.0, ranksep=1.5];
+    node [fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 实体定义（矩形）
+    node [shape=record, style=filled, fillcolor="#E3F2FD"];
+    
+    user [label="{用户表 (user)|<pk>id : BIGINT [PK]\lusername : VARCHAR(50)\lpassword : VARCHAR(100)\lnickname : VARCHAR(50)\lphone : VARCHAR(20)\lemail : VARCHAR(100)\lavatar : VARCHAR(255)\lreal_name : VARCHAR(50)\lid_card : VARCHAR(20)\lrole : TINYINT\lstatus : TINYINT\l}"];
+    
+    category [label="{分类表 (category)|<pk>id : BIGINT [PK]\lname : VARCHAR(50)\licon : VARCHAR(255)\lsort : INT\lstatus : TINYINT\l}"];
+    
+    lost_item [label="{失物信息表 (lost_item)|<pk>id : BIGINT [PK]\l<fk1>user_id : BIGINT [FK]\ltitle : VARCHAR(100)\litem_name : VARCHAR(100)\l<fk2>category_id : BIGINT [FK]\llost_time : DATETIME\llost_location : VARCHAR(200)\ldescription : TEXT\limages : VARCHAR(1000)\lcontact_info : VARCHAR(100)\lstatus : TINYINT\laudit_status : TINYINT\l<fk3>audit_by : BIGINT [FK]\l}"];
+    
+    found_item [label="{招领信息表 (found_item)|<pk>id : BIGINT [PK]\l<fk1>user_id : BIGINT [FK]\ltitle : VARCHAR(100)\litem_name : VARCHAR(100)\l<fk2>category_id : BIGINT [FK]\lfound_time : DATETIME\lfound_location : VARCHAR(200)\ldescription : TEXT\limages : VARCHAR(1000)\lcontact_info : VARCHAR(100)\lstatus : TINYINT\laudit_status : TINYINT\l<fk3>audit_by : BIGINT [FK]\l}"];
+    
+    notice [label="{公告表 (notice)|<pk>id : BIGINT [PK]\ltitle : VARCHAR(100)\lcontent : TEXT\lis_top : TINYINT\lstatus : TINYINT\l<fk>publish_by : BIGINT [FK]\l}"];
+    
+    message [label="{消息表 (message)|<pk>id : BIGINT [PK]\l<fk1>from_user_id : BIGINT [FK]\l<fk2>to_user_id : BIGINT [FK]\ltitle : VARCHAR(100)\lcontent : TEXT\ltype : TINYINT\lis_read : TINYINT\lrelated_id : BIGINT\lrelated_type : TINYINT\l}"];
+    
+    collection [label="{收藏表 (collection)|<pk>id : BIGINT [PK]\l<fk>user_id : BIGINT [FK]\litem_id : BIGINT\litem_type : TINYINT\l}"];
+    
+    report [label="{举报表 (report)|<pk>id : BIGINT [PK]\l<fk1>user_id : BIGINT [FK]\litem_id : BIGINT\litem_type : TINYINT\lreason : VARCHAR(500)\lstatus : TINYINT\l<fk2>handle_by : BIGINT [FK]\lhandle_result : VARCHAR(500)\l}"];
+    
+    operation_log [label="{操作日志表 (operation_log)|<pk>id : BIGINT [PK]\l<fk>user_id : BIGINT [FK]\luser_name : VARCHAR(50)\loperation : VARCHAR(100)\lmethod : VARCHAR(200)\lparams : TEXT\lip : VARCHAR(50)\lstatus : TINYINT\lerror_msg : VARCHAR(500)\lduration : BIGINT\l}"];
+    
+    // 关系定义（菱形）
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", width=1.2, height=0.8];
+    
+    r1 [label="发布"];
+    r2 [label="发布"];
+    r3 [label="发布"];
+    r4 [label="发送"];
+    r5 [label="接收"];
+    r6 [label="收藏"];
+    r7 [label="举报"];
+    r8 [label="产生"];
+    r9 [label="属于"];
+    r10 [label="属于"];
+    r11 [label="审核"];
+    r12 [label="审核"];
+    r13 [label="处理"];
+    
+    // 连接关系
+    edge [style=solid, color="#333333"];
+    
+    // 用户 -> 失物信息
+    user:pk -> r1 [label="1", arrowhead=none];
+    r1 -> lost_item:fk1 [label="n", arrowhead=none];
+    
+    // 用户 -> 招领信息
+    user:pk -> r2 [label="1", arrowhead=none];
+    r2 -> found_item:fk1 [label="n", arrowhead=none];
+    
+    // 用户 -> 公告
+    user:pk -> r3 [label="1", arrowhead=none];
+    r3 -> notice:fk [label="n", arrowhead=none];
+    
+    // 用户 -> 消息（发送）
+    user:pk -> r4 [label="1", arrowhead=none];
+    r4 -> message:fk1 [label="n", arrowhead=none];
+    
+    // 用户 -> 消息（接收）
+    user:pk -> r5 [label="1", arrowhead=none];
+    r5 -> message:fk2 [label="n", arrowhead=none];
+    
+    // 用户 -> 收藏
+    user:pk -> r6 [label="1", arrowhead=none];
+    r6 -> collection:fk [label="n", arrowhead=none];
+    
+    // 用户 -> 举报
+    user:pk -> r7 [label="1", arrowhead=none];
+    r7 -> report:fk1 [label="n", arrowhead=none];
+    
+    // 用户 -> 操作日志
+    user:pk -> r8 [label="1", arrowhead=none];
+    r8 -> operation_log:fk [label="n", arrowhead=none];
+    
+    // 分类 -> 失物信息
+    category:pk -> r9 [label="1", arrowhead=none];
+    r9 -> lost_item:fk2 [label="n", arrowhead=none];
+    
+    // 分类 -> 招领信息
+    category:pk -> r10 [label="1", arrowhead=none];
+    r10 -> found_item:fk2 [label="n", arrowhead=none];
+    
+    // 管理员 -> 失物信息（审核）
+    user:pk -> r11 [label="1", arrowhead=none];
+    r11 -> lost_item:fk3 [label="n", arrowhead=none];
+    
+    // 管理员 -> 招领信息（审核）
+    user:pk -> r12 [label="1", arrowhead=none];
+    r12 -> found_item:fk3 [label="n", arrowhead=none];
+    
+    // 管理员 -> 举报（处理）
+    user:pk -> r13 [label="1", arrowhead=none];
+    r13 -> report:fk2 [label="n", arrowhead=none];
+}

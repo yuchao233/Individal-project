@@ -1,0 +1,70 @@
+digraph AdminAuditFlow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E3F2FD", fontname="Microsoft YaHei", fontsize=12];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    start [shape=ellipse, fillcolor="#4CAF50", fontcolor=white, label="开始"];
+    end [shape=ellipse, fillcolor="#F44336", fontcolor=white, label="结束"];
+    
+    start -> admin_login [label="管理员登录"];
+    
+    admin_login [label="进入后台管理系统"];
+    admin_login -> select_audit_list;
+    
+    select_audit_list [label="选择待审核列表"];
+    select_audit_list -> select_item;
+    
+    select_item [label="选择待审核信息"];
+    select_item -> view_detail;
+    
+    view_detail [label="查看信息详情"];
+    view_detail -> check_info;
+    
+    check_info [shape=diamond, fillcolor="#FFF9C4", label="信息是否符合要求?"];
+    check_info -> info_problem [label="否"];
+    check_info -> audit_pass [label="是"];
+    
+    info_problem [shape=diamond, fillcolor="#FFF9C4", label="问题类型?"];
+    info_problem -> content_illegal [label="内容违规"];
+    info_problem -> info_incomplete [label="信息不完整"];
+    info_problem -> image_issue [label="图片问题"];
+    
+    content_illegal [label="内容违规", fillcolor="#FFCDD2"];
+    content_illegal -> fill_reason;
+    
+    info_incomplete [label="信息不完整", fillcolor="#FFCDD2"];
+    info_incomplete -> fill_reason;
+    
+    image_issue [label="图片问题", fillcolor="#FFCDD2"];
+    image_issue -> fill_reason;
+    
+    fill_reason [label="填写驳回原因"];
+    fill_reason -> audit_reject;
+    
+    audit_reject [label="审核驳回", fillcolor="#FFCDD2"];
+    audit_reject -> update_status_reject;
+    
+    update_status_reject [label="更新审核状态\n审核状态=驳回"];
+    update_status_reject -> save_audit_log_reject;
+    
+    save_audit_log_reject [label="记录审核日志"];
+    save_audit_log_reject -> send_reject_notify;
+    
+    send_reject_notify [label="发送驳回通知给用户"];
+    send_reject_notify -> end;
+    
+    audit_pass [label="审核通过", fillcolor="#C8E6C9"];
+    audit_pass -> update_status_pass;
+    
+    update_status_pass [label="更新审核状态\n审核状态=通过\n发布状态=已发布"];
+    update_status_pass -> save_audit_log_pass;
+    
+    save_audit_log_pass [label="记录审核日志"];
+    save_audit_log_pass -> send_pass_notify;
+    
+    send_pass_notify [label="发送审核通过通知给用户"];
+    send_pass_notify -> publish_item;
+    
+    publish_item [label="信息发布至广场", fillcolor="#B3E5FC"];
+    publish_item -> end;
+}

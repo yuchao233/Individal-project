@@ -1,0 +1,66 @@
+@startuml 工科院失物招领系统用例图
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "普通用户" as User
+actor "管理员" as Admin
+
+rectangle 工科院失物招领系统 {
+    User --> (用户注册)
+    User --> (用户登录)
+    User --> (个人信息管理)
+    
+    User --> (发布失物信息)
+    User --> (发布招领信息)
+    User --> (浏览失物信息)
+    User --> (浏览招领信息)
+    User --> (搜索物品)
+    
+    User --> (发送私信)
+    User --> (举报信息)
+    User --> (查看消息)
+    User --> (查看公告)
+    User --> (查看操作日志)
+    
+    Admin --> (管理员登录)
+    Admin --> (用户管理)
+    Admin --> (失物信息审核)
+    Admin --> (招领信息审核)
+    Admin --> (发布公告)
+    Admin --> (举报处理)
+    Admin --> (数据统计)
+    Admin --> (分类管理)
+    Admin --> (发送系统通知)
+    Admin --> (查看操作日志)
+}
+
+note right of (用户管理)
+  包含：
+  - 查看用户列表
+  - 禁用/启用用户
+  - 删除用户
+end note
+
+note right of (举报处理)
+  包含：
+  - 查看举报列表
+  - 处理举报
+  - 删除被举报内容
+end note
+
+note right of (数据统计)
+  包含：
+  - 用户统计
+  - 失物统计
+  - 招领统计
+  - 热门物品统计
+end note
+
+note right of (查看操作日志)
+  包含：
+  - 查看用户操作日志
+  - 查看管理员操作日志
+end note
+
+@enduml

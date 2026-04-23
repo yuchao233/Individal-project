@@ -1,0 +1,110 @@
+digraph Total_ER_Diagram {
+    graph [rankdir=TB, splines=spline, nodesep=0.3, ranksep=0.4, fontname="Microsoft YaHei", ratio=compress, size="20,16", dpi=200, overlap=false];
+    node [fontname="Microsoft YaHei", fontsize=8];
+    edge [fontname="Microsoft YaHei", fontsize=7, len=0.5];
+    
+    // 中心：用户表
+    node [shape=record, style=filled, fillcolor="#4CAF50", fontcolor=white, width=1.8];
+    user [label="{用户表 (user)|id : BIGINT [PK]\lusername : VARCHAR(50)\lpassword : VARCHAR(100)\lnickname : VARCHAR(50)\lphone : VARCHAR(20)\lemail : VARCHAR(100)\lrole : TINYINT\lstatus : TINYINT\l}"];
+    
+    // 上方：分类表、公告表
+    node [shape=record, style=filled, fillcolor="#2196F3", fontcolor=white, width=1.5];
+    category [label="{分类表 (category)|id : BIGINT [PK]\lname : VARCHAR(50)\licon : VARCHAR(255)\lsort : INT\l}"];
+    
+    node [shape=record, style=filled, fillcolor="#00BCD4", fontcolor=white, width=1.5];
+    notice [label="{公告表 (notice)|id : BIGINT [PK]\ltitle : VARCHAR(100)\lcontent : TEXT\lis_top : TINYINT\lstatus : TINYINT\lpublish_by : BIGINT [FK]\l}"];
+    
+    // 左侧：失物信息表
+    node [shape=record, style=filled, fillcolor="#FF9800", fontcolor=white, width=1.8];
+    lost_item [label="{失物信息表 (lost_item)|id : BIGINT [PK]\luser_id : BIGINT [FK]\lcategory_id : BIGINT [FK]\ltitle : VARCHAR(100)\litem_name : VARCHAR(100)\llost_time : DATETIME\llost_location : VARCHAR(200)\lstatus : TINYINT\laudit_status : TINYINT\laudit_by : BIGINT [FK]\l}"];
+    
+    // 右侧：招领信息表
+    node [shape=record, style=filled, fillcolor="#9C27B0", fontcolor=white, width=1.8];
+    found_item [label="{招领信息表 (found_item)|id : BIGINT [PK]\luser_id : BIGINT [FK]\lcategory_id : BIGINT [FK]\ltitle : VARCHAR(100)\litem_name : VARCHAR(100)\lfound_time : DATETIME\lfound_location : VARCHAR(200)\lstatus : TINYINT\laudit_status : TINYINT\laudit_by : BIGINT [FK]\l}"];
+    
+    // 下方左：消息表
+    node [shape=record, style=filled, fillcolor="#795548", fontcolor=white, width=1.5];
+    message [label="{消息表 (message)|id : BIGINT [PK]\lfrom_user_id : BIGINT [FK]\lto_user_id : BIGINT [FK]\ltitle : VARCHAR(100)\lcontent : TEXT\ltype : TINYINT\lis_read : TINYINT\l}"];
+    
+    // 下方中：收藏表
+    node [shape=record, style=filled, fillcolor="#607D8B", fontcolor=white, width=1.2];
+    collection [label="{收藏表 (collection)|id : BIGINT [PK]\luser_id : BIGINT [FK]\litem_id : BIGINT\litem_type : TINYINT\l}"];
+    
+    // 下方右：举报表
+    node [shape=record, style=filled, fillcolor="#F44336", fontcolor=white, width=1.3];
+    report [label="{举报表 (report)|id : BIGINT [PK]\luser_id : BIGINT [FK]\litem_id : BIGINT\litem_type : TINYINT\lreason : VARCHAR(500)\lstatus : TINYINT\lhandle_by : BIGINT [FK]\l}"];
+    
+    // 右下：操作日志表
+    node [shape=record, style=filled, fillcolor="#8BC34A", fontcolor=white, width=1.5];
+    operation_log [label="{操作日志表 (operation_log)|id : BIGINT [PK]\luser_id : BIGINT [FK]\luser_name : VARCHAR(50)\loperation : VARCHAR(100)\lmethod : VARCHAR(200)\lip : VARCHAR(50)\lstatus : TINYINT\l}"];
+    
+    // 定义位置（放射状布局）
+    {rank=same; category; notice}
+    {rank=same; lost_item; found_item}
+    {rank=same; message; collection; report; operation_log}
+    
+    // 关系定义（小菱形）
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", fontcolor=black, width=0.4, height=0.25, fontsize=7];
+    
+    r1 [label="发布"];
+    r2 [label="发布"];
+    r3 [label="发布"];
+    r4 [label="发送"];
+    r5 [label="接收"];
+    r6 [label="收藏"];
+    r7 [label="举报"];
+    r8 [label="产生"];
+    r9 [label="审核"];
+    r10 [label="审核"];
+    r11 [label="处理"];
+    r12 [label="属于"];
+    r13 [label="属于"];
+    
+    // 连接关系（紧凑）
+    edge [style=solid, color="#333333", arrowhead=none];
+    
+    // 用户 -> 失物信息（左）
+    user -> r1 -> lost_item;
+    
+    // 用户 -> 招领信息（右）
+    user -> r2 -> found_item;
+    
+    // 用户 -> 公告（上右）
+    user -> r3 -> notice;
+    
+    // 用户 -> 消息（下左）
+    user -> r4 -> message;
+    
+    // 用户 -> 消息（下左）
+    user -> r5 -> message;
+    
+    // 用户 -> 收藏（下中）
+    user -> r6 -> collection;
+    
+    // 用户 -> 举报（下右）
+    user -> r7 -> report;
+    
+    // 用户 -> 操作日志（右下）
+    user -> r8 -> operation_log;
+    
+    // 管理员 -> 失物信息（审核）
+    user -> r9 -> lost_item [style=dashed, color="#999999"];
+    
+    // 管理员 -> 招领信息（审核）
+    user -> r10 -> found_item [style=dashed, color="#999999"];
+    
+    // 管理员 -> 举报（处理）
+    user -> r11 -> report [style=dashed, color="#999999"];
+    
+    // 分类 -> 失物信息
+    category -> r12 -> lost_item;
+    
+    // 分类 -> 招领信息
+    category -> r13 -> found_item;
+    
+    // 标题
+    labelloc="t";
+    label="工科院失物招领系统 实体关系图 (ER图)";
+    fontsize=16;
+    fontcolor="#333333";
+}

@@ -1,0 +1,31 @@
+digraph LostItem_ER {
+    graph [rankdir=LR, splines=ortho, nodesep=0.8, ranksep=1.0];
+    node [fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=10];
+    
+    // 失物信息实体
+    node [shape=record, style=filled, fillcolor="#4CAF50", fontcolor=white];
+    lost_item [label="{失物信息表 (lost_item)|id : BIGINT [PK]\luser_id : BIGINT [FK]\lcategory_id : BIGINT [FK]\ltitle : VARCHAR(100)\litem_name : VARCHAR(100)\llost_time : DATETIME\llost_location : VARCHAR(200)\ldescription : TEXT\lstatus : TINYINT\laudit_status : TINYINT\laudit_by : BIGINT [FK]\l}"];
+    
+    // 关联实体
+    node [shape=record, style=filled, fillcolor="#E3F2FD", fontcolor=black];
+    user [label="{用户表|id : BIGINT [PK]\lusername : VARCHAR(50)\l}"];
+    category [label="{分类表|id : BIGINT [PK]\lname : VARCHAR(50)\l}"];
+    admin [label="{管理员(用户表)|id : BIGINT [PK]\lusername : VARCHAR(50)\l}"];
+    
+    // 关系
+    node [shape=diamond, style=filled, fillcolor="#FFF9C4", width=1.0, height=0.6];
+    r1 [label="发布"];
+    r2 [label="属于"];
+    r3 [label="审核"];
+    
+    // 连接
+    user -> r1 [label="1"];
+    r1 -> lost_item [label="n"];
+    
+    category -> r2 [label="1"];
+    r2 -> lost_item [label="n"];
+    
+    admin -> r3 [label="1"];
+    r3 -> lost_item [label="n"];
+}
